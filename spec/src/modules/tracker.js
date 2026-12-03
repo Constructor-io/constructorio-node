@@ -382,6 +382,27 @@ describe('ConstructorIO - Tracker', () => {
       });
     });
 
+    it('Should not send document_referrer but still send the event when documentReferrer is not a valid url', () => {
+      const fetchStub = sinon.stub().resolves({ ok: true });
+      const { tracker } = new ConstructorIO({
+        apiKey: 'key-document-referrer-test',
+        fetch: fetchStub,
+      });
+
+      [
+        'https://shop .com/?a=1&card=4263982640269299',
+        'https://shop.com:99999/?email=john%40gmail.com',
+        'shop.com/?card=4263982640269299',
+        'not a url',
+      ].forEach((documentReferrer) => {
+        fetchStub.resetHistory();
+        tracker.trackSessionStart({ ...userParameters, documentReferrer });
+
+        expect(fetchStub).to.have.been.calledOnce;
+        expect(helpers.extractUrlParamsFromFetch(fetchStub)).to.not.have.property('document_referrer');
+      });
+    });
+
     it('Should respond with a valid response with security token', (done) => {
       const securityToken = '5219c4c62f24e9b39ef92979';
       const { tracker } = new ConstructorIO({

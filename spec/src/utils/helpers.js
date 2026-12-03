@@ -324,10 +324,14 @@ describe('ConstructorIO - Utils - Helpers', () => {
         expect(maskPiiInUrl(url)).to.equal('https://example.org/?a=1&email=%3Cemail_omitted%3E&phone=%3Cphone_omitted%3E');
       });
 
-      it('Should keep the other parts of the url exactly as they were when masking', () => {
+      it('Should return the url as the parser writes it when masking, with the path, query and hash kept', () => {
         const url = 'https://EXAMPLE.org:443/a%20b?q=a%20b&r=c+d&flag&x=%E0%A4%A&email=test@test.com#top';
 
-        expect(maskPiiInUrl(url)).to.equal('https://EXAMPLE.org:443/a%20b?q=a%20b&r=c+d&flag&x=%E0%A4%A&email=%3Cemail_omitted%3E#top');
+        expect(maskPiiInUrl(url)).to.equal('https://example.org/a%20b?q=a%20b&r=c+d&flag&x=%E0%A4%A&email=%3Cemail_omitted%3E#top');
+      });
+
+      it('Should mask an email in a url that has no // after the scheme', () => {
+        expect(maskPiiInUrl('mailto:test@test.com')).to.equal('mailto:<email_omitted>');
       });
 
       it('Should not throw on a nested link with a line break in its hash', () => {
@@ -343,7 +347,10 @@ describe('ConstructorIO - Utils - Helpers', () => {
       it('Should not throw on deeply nested links and still mask an email at the bottom', () => {
         const url = `${'a://x?u='.repeat(20000)}test@test.com`;
 
-        expect(maskPiiInUrl(url)).to.not.include('test@test.com');
+        const maskedUrl = maskPiiInUrl(url);
+
+        expect(maskedUrl).to.not.include('test@test.com');
+        expect(maskedUrl).to.include('email_omitted');
       });
 
       it('Should return the url unchanged when it has no PII', () => {
@@ -351,6 +358,7 @@ describe('ConstructorIO - Utils - Helpers', () => {
           'https://gemini.google.com/',
           'https://www.google.com/search?q=red+shoes&oq=red%20shoes&flag',
           'https://EXAMPLE.org:443/a%20b?x=%E0%A4%A#top',
+          'HTTPS://Example.org/a b?q=c d',
           'android-app://com.google.android.gm/',
           'not a url',
         ].forEach((url) => {

@@ -69,7 +69,7 @@ function applyParams(parameters, userParameters, options) {
   // Trim before masking, so the masked value is the one that gets sent after cleanParams trims it
   const trimmedDocumentReferrer = typeof documentReferrer === 'string' ? documentReferrer.trim() : '';
 
-  if (trimmedDocumentReferrer) {
+  if (trimmedDocumentReferrer && helpers.isValidUrl(trimmedDocumentReferrer)) {
     aggregateParams.document_referrer = helpers.maskPiiInUrl(trimmedDocumentReferrer);
   }
 
