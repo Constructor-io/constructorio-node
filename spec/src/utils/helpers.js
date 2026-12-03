@@ -337,7 +337,8 @@ describe('ConstructorIO - Utils - Helpers', () => {
       it('Should not throw on a nested link with a line break in its hash', () => {
         const url = 'https://site.com/?u=https%3A%2F%2Fa.com%2F%23x%0Ay';
 
-        expect(maskPiiInUrl(url)).to.equal(url);
+        // The nested link comes back as the parser writes it, which drops the line break
+        expect(maskPiiInUrl(url)).to.equal('https://site.com/?u=https%3A%2F%2Fa.com%2F%23xy');
       });
 
       it('Should mask an email in a query value that cannot be decoded', () => {
@@ -353,17 +354,26 @@ describe('ConstructorIO - Utils - Helpers', () => {
         expect(maskedUrl).to.include('email_omitted');
       });
 
-      it('Should return the url unchanged when it has no PII', () => {
+      it('Should not let PII through in a part of the url that the parser removes', () => {
+        ['https://x.com/test@test.com/../', 'https://x.com/a\\..\\test@test.com\\..'].forEach((url) => {
+          expect(maskPiiInUrl(url)).to.not.include('test@test.com');
+        });
+      });
+
+      it('Should return the url unchanged when it has no PII and is already in the parser form', () => {
         [
           'https://gemini.google.com/',
           'https://www.google.com/search?q=red+shoes&oq=red%20shoes&flag',
-          'https://EXAMPLE.org:443/a%20b?x=%E0%A4%A#top',
-          'HTTPS://Example.org/a b?q=c d',
           'android-app://com.google.android.gm/',
           'not a url',
         ].forEach((url) => {
           expect(maskPiiInUrl(url)).to.equal(url);
         });
+      });
+
+      it('Should return the url as the parser writes it when it has no PII', () => {
+        expect(maskPiiInUrl('https://EXAMPLE.org:443/a%20b?x=%E0%A4%A#top')).to.equal('https://example.org/a%20b?x=%E0%A4%A#top');
+        expect(maskPiiInUrl('HTTPS://Example.org/a b?q=c d')).to.equal('https://example.org/a%20b?q=c%20d');
       });
     });
   }

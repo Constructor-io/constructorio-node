@@ -148,9 +148,9 @@ const utils = {
   },
 
   // Replace PII in each path segment and query value of a url with a placeholder.
-  // A url without PII comes back as the exact original string; a masked one comes back as
-  // new URL() writes it. Links nested deeper than MAX_NESTED_URL_DEPTH are masked as plain text,
-  // so a crafted referrer cannot overflow the stack.
+  // The url comes back as new URL() writes it, which matches what the JS client sends.
+  // Links nested deeper than MAX_NESTED_URL_DEPTH are masked as plain text, so a crafted
+  // referrer cannot overflow the stack.
   maskPiiInUrl(urlString, depth = 0) {
     if (depth > MAX_NESTED_URL_DEPTH) {
       return utils.maskPiiInText(urlString);
@@ -173,10 +173,8 @@ const utils = {
     const maskedPath = url.pathname.replace(/[^/]+/g, (segment) => utils.maskPiiInUrlPart(segment, depth));
     const maskedQuery = url.search.replace(/=([^&]*)/g, (match, value) => `=${utils.maskPiiInUrlPart(value, depth)}`);
 
-    if (maskedPath === url.pathname && maskedQuery === url.search) {
-      return urlString;
-    }
-
+    // Always return the parsed form, which is the string that was checked: the raw one can
+    // hold parts the parser removes, like 'test@test.com/../'
     url.pathname = maskedPath;
     url.search = maskedQuery;
 
