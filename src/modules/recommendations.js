@@ -52,6 +52,7 @@ function createRecommendationsUrl(podId, parameters, userParameters, options) {
       term,
       filters,
       variationsMap,
+      fmtOptions,
       hiddenFields,
       preFilterExpression,
     } = parameters;
@@ -93,6 +94,11 @@ function createRecommendationsUrl(podId, parameters, userParameters, options) {
       queryParams.filters = filters;
     }
 
+    // Pull format options from parameters
+    if (fmtOptions) {
+      queryParams.fmt_options = fmtOptions;
+    }
+
     // Pull hidden fields from parameters
     if (hiddenFields) {
       if (queryParams.fmt_options) {
@@ -113,6 +119,8 @@ function createRecommendationsUrl(podId, parameters, userParameters, options) {
     }
   }
 
+  // eslint-disable-next-line no-underscore-dangle
+  queryParams._dt = Date.now();
   queryParams = helpers.cleanParams(queryParams);
 
   const queryString = qs.stringify(queryParams, { indices: false });
@@ -146,6 +154,7 @@ class Recommendations {
    * @param {object} [parameters.filters] - Key / value mapping of filters used to refine results
    * @param {object} [parameters.variationsMap] - The variations map object to aggregate variations. Please refer to https://docs.constructor.com/reference/shared-variations-mapping for details
    * @param {object} [parameters.preFilterExpression] - Faceting expression to scope search results. Please refer to https://docs.constructor.com/reference/configuration-collections
+   * @param {object} [parameters.fmtOptions] - The format options used to refine result groups. Please refer to https://docs.constructor.com/reference/v1-recommendations-get-pod-results#query-params-fmt_options for details
    * @param {string[]} [parameters.hiddenFields] - Hidden metadata fields to return
    * @param {object} [userParameters] - Parameters relevant to the user request
    * @param {number} [userParameters.sessionId] - Session ID, utilized to personalize results

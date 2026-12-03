@@ -73,6 +73,7 @@ describe('ConstructorIO - Recommendations', () => {
         expect(requestedUrlParams).to.have.property('s');
         expect(requestedUrlParams).to.have.property('c').to.equal(clientVersion);
         expect(requestedUrlParams).to.have.property('item_id').to.equal(itemId);
+        expect(requestedUrlParams).to.have.property('_dt');
         done();
       });
     });
@@ -95,6 +96,7 @@ describe('ConstructorIO - Recommendations', () => {
         expect(res.response.pod).to.have.property('id').to.equal(podId);
         expect(res.response.pod).to.have.property('display_name');
         expect(requestedUrlParams).to.have.property('item_id').to.deep.equal(itemIds);
+        expect(requestedUrlParams).to.have.property('_dt');
         done();
       });
     });
@@ -118,6 +120,7 @@ describe('ConstructorIO - Recommendations', () => {
         expect(res.response.pod).to.have.property('display_name');
         expect(requestedUrlParams).to.have.property('item_id').to.deep.equal(itemId);
         expect(requestedUrlParams).to.have.property('variation_id').to.deep.equal(variationId);
+        expect(requestedUrlParams).to.have.property('_dt');
         done();
       });
     });
@@ -251,6 +254,48 @@ describe('ConstructorIO - Recommendations', () => {
         expect(requestedUrlParams.fmt_options).to.have.property('hidden_fields').to.deep.equal(hiddenFields);
         done();
       });
+    });
+
+    it('Should return a response with valid itemIds, and fmtOptions', (done) => {
+      const fmtOptions = { variations_return_type: 'matched' };
+      const { recommendations } = new ConstructorIO({
+        ...validOptions,
+        fetch: fetchSpy,
+      });
+
+      recommendations.getRecommendations(podId, { itemIds, fmtOptions }).then((res) => {
+        const requestedUrlParams = helpers.extractUrlParamsFromFetch(fetchSpy);
+
+        expect(res).to.have.property('request').to.be.an('object');
+        expect(res).to.have.property('response').to.be.an('object');
+        expect(res).to.have.property('result_id').to.be.an('string');
+        expect(res.request.fmt_options).to.have.property('variations_return_type').to.equal(fmtOptions.variations_return_type);
+        expect(requestedUrlParams.fmt_options).to.have.property('variations_return_type').to.equal(fmtOptions.variations_return_type);
+        expect(requestedUrlParams.fmt_options).to.not.have.property('hidden_fields');
+        done();
+      }).catch(done);
+    });
+
+    it('Should return a response with valid itemIds, fmtOptions, and hiddenFields', (done) => {
+      const fmtOptions = { variations_return_type: 'all' };
+      const hiddenFields = ['hiddenField1', 'hiddenField2'];
+      const { recommendations } = new ConstructorIO({
+        ...validOptions,
+        fetch: fetchSpy,
+      });
+
+      recommendations.getRecommendations(podId, { itemIds, fmtOptions, hiddenFields }).then((res) => {
+        const requestedUrlParams = helpers.extractUrlParamsFromFetch(fetchSpy);
+
+        expect(res).to.have.property('request').to.be.an('object');
+        expect(res).to.have.property('response').to.be.an('object');
+        expect(res).to.have.property('result_id').to.be.an('string');
+        expect(res.request.fmt_options).to.have.property('variations_return_type').to.equal(fmtOptions.variations_return_type);
+        expect(res.request.fmt_options.hidden_fields).to.eql(hiddenFields);
+        expect(requestedUrlParams.fmt_options).to.have.property('variations_return_type').to.equal(fmtOptions.variations_return_type);
+        expect(requestedUrlParams.fmt_options).to.have.property('hidden_fields').to.deep.equal(hiddenFields);
+        done();
+      }).catch(done);
     });
 
     it('Should return a response with valid itemIds, and numResults', (done) => {
