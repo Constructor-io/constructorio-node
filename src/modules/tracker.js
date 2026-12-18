@@ -1801,8 +1801,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.qnaResultId] - Questions and answers result identifier
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
@@ -1851,24 +1849,13 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
-      feedback_label,
-      feedbackLabel = feedback_label,
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      qna_result_id,
-      qnaResultId = qna_result_id,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      feedbackLabel,
+      itemId,
+      itemName,
+      variationId,
+      qnaResultId,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -1880,8 +1867,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       qna_result_id: qnaResultId,
       thread_id: threadId,
@@ -1921,8 +1906,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.questionTopic] - Topic category of the question, as assigned during generation
    * @param {string} [parameters.qnaResultId] - Questions and answers result identifier
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
@@ -1976,30 +1959,17 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
       question,
-      answer_text,
-      answerText = answer_text,
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      question_topic,
-      questionTopic = question_topic,
-      qna_result_id,
-      qnaResultId = qna_result_id,
-      thread_id,
-      threadId = thread_id,
+      answerText,
+      itemId,
+      itemName,
+      variationId,
+      questionTopic,
+      qnaResultId,
+      threadId,
       items,
-      follow_up_questions,
-      followUpQuestions = follow_up_questions,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      followUpQuestions,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2016,8 +1986,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       question,
       question_topic: questionTopic,
@@ -2065,8 +2033,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
    * @param {string} [parameters.section] - Index section
@@ -2112,20 +2078,11 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      itemId,
+      itemName,
+      variationId,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2133,8 +2090,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       thread_id: threadId,
     };
@@ -2170,8 +2125,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
    * @param {string} [parameters.section] - Index section
@@ -2217,20 +2170,11 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      itemId,
+      itemName,
+      variationId,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2238,8 +2182,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       thread_id: threadId,
     };
@@ -2276,8 +2218,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.questionTopic] - Topic category of the question, as assigned during generation
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
@@ -2325,23 +2265,13 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
       question,
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      question_topic,
-      questionTopic = question_topic,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      itemId,
+      itemName,
+      variationId,
+      questionTopic,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2353,8 +2283,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       question,
       question_topic: questionTopic,
@@ -2393,8 +2321,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.questionTopic] - Topic category of the question, as assigned during generation
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
@@ -2442,23 +2368,13 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
       question,
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      question_topic,
-      questionTopic = question_topic,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      itemId,
+      itemName,
+      variationId,
+      questionTopic,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2470,8 +2386,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       question,
       question_topic: questionTopic,
@@ -2514,8 +2428,6 @@ class Tracker {
    * @param {string} [parameters.itemName] - Clicked product item name
    * @param {string} [parameters.variationId] - Clicked product item variation unique identifier
    * @param {number} [parameters.position] - Position of the clicked item in the recommendations list
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.qnaResultId] - Questions and answers result identifier
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
@@ -2566,30 +2478,17 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
       question,
-      seed_item_id,
-      seedItemId = seed_item_id,
-      seed_item_name,
-      seedItemName = seed_item_name,
-      seed_variation_id,
-      seedVariationId = seed_variation_id,
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
+      seedItemId,
+      seedItemName,
+      seedVariationId,
+      itemId,
+      itemName,
+      variationId,
       position,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      qna_result_id,
-      qnaResultId = qna_result_id,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      qnaResultId,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2605,8 +2504,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       qna_result_id: qnaResultId,
       thread_id: threadId,
@@ -2649,8 +2546,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
    * @param {string} [parameters.section] - Index section
@@ -2700,21 +2595,12 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
       questions,
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      itemId,
+      itemName,
+      variationId,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2726,8 +2612,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       thread_id: threadId,
       questions: questions.map((question) => helpers.toSnakeCaseKeys(question, false)),
@@ -2766,8 +2650,6 @@ class Tracker {
    * @param {string} [parameters.itemId] - Product item unique identifier
    * @param {string} [parameters.itemName] - Product item name
    * @param {string} [parameters.variationId] - Product item variation unique identifier
-   * @param {object} [parameters.features] - Dictionary of feature flags
-   * @param {object} [parameters.featureVariants] - Dictionary of feature variants
    * @param {string} [parameters.threadId] - Thread identifier for grouping events within a conversation
    * @param {object} [parameters.analyticsTags] - Pass additional analytics data
    * @param {string} [parameters.section] - Index section
@@ -2819,23 +2701,13 @@ class Tracker {
     }
 
     const {
-      // accept snake_case aliases alongside camelCase
       questions,
-      view_timespans,
-      viewTimespans = view_timespans,
-      item_id,
-      itemId = item_id,
-      item_name,
-      itemName = item_name,
-      variation_id,
-      variationId = variation_id,
-      features,
-      feature_variants,
-      featureVariants = feature_variants,
-      thread_id,
-      threadId = thread_id,
-      analytics_tags,
-      analyticsTags = analytics_tags,
+      viewTimespans,
+      itemId,
+      itemName,
+      variationId,
+      threadId,
+      analyticsTags,
       section,
     } = parameters;
 
@@ -2851,8 +2723,6 @@ class Tracker {
       item_id: itemId,
       item_name: itemName,
       variation_id: variationId,
-      features,
-      feature_variants: featureVariants,
       analytics_tags: analyticsTags,
       thread_id: threadId,
       questions: questions.map((question) => helpers.toSnakeCaseKeys(question, false)),

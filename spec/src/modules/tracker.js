@@ -8304,52 +8304,6 @@ describe('ConstructorIO - Tracker', () => {
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
     };
 
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-      const snakeCaseParameters = {
-        feedback_label: 'thumbs_down',
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        qna_result_id: '019927c2-f955-4020-8b8d-6b21b93cb5a2',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-      };
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('feedback_label').to.equal(snakeCaseParameters.feedback_label);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('qna_result_id').to.equal(snakeCaseParameters.qna_result_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentAnswerFeedback(snakeCaseParameters, userParameters)).to.equal(true);
-    });
-
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
         apiKey: testApiKey,
@@ -8929,62 +8883,6 @@ describe('ConstructorIO - Tracker', () => {
       qnaResultId: '019927c2-f955-4020-8b8d-6b21b93cb5a2',
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
     };
-
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        question: 'Is this product machine washable?',
-        answer_text: 'Yes, it can be machine washed at 30 degrees.',
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        question_topic: 'care',
-        qna_result_id: '019927c2-f955-4020-8b8d-6b21b93cb5a2',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-        follow_up_questions: [{ value: 'What sizes are available?' }],
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('question').to.equal(snakeCaseParameters.question);
-        expect(requestParams).to.have.property('answer_text').to.equal(snakeCaseParameters.answer_text);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('question_topic').to.equal(snakeCaseParameters.question_topic);
-        expect(requestParams).to.have.property('qna_result_id').to.equal(snakeCaseParameters.qna_result_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-        expect(requestParams)
-          .to.have.property('follow_up_questions')
-          .to.deep.equal(snakeCaseParameters.follow_up_questions);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentAnswerView(snakeCaseParameters, userParameters)).to.equal(true);
-    });
 
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
@@ -9692,50 +9590,6 @@ describe('ConstructorIO - Tracker', () => {
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
     };
 
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentOutOfView(snakeCaseParameters, userParameters)).to.equal(true);
-    });
-
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
         apiKey: testApiKey,
@@ -10269,50 +10123,6 @@ describe('ConstructorIO - Tracker', () => {
       variationId: 'product-variation',
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
     };
-
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentFocus(snakeCaseParameters, userParameters)).to.equal(true);
-    });
 
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
@@ -10849,54 +10659,6 @@ describe('ConstructorIO - Tracker', () => {
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
       questionTopic: 'care',
     };
-
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        question: 'Is this product machine washable?',
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-        question_topic: 'care',
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('question').to.equal(snakeCaseParameters.question);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-        expect(requestParams).to.have.property('question_topic').to.equal(snakeCaseParameters.question_topic);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentQuestionClick(snakeCaseParameters, userParameters)).to.equal(true);
-    });
 
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
@@ -11444,54 +11206,6 @@ describe('ConstructorIO - Tracker', () => {
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
       questionTopic: 'care',
     };
-
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        question: 'Is this product machine washable?',
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-        question_topic: 'care',
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('question').to.equal(snakeCaseParameters.question);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-        expect(requestParams).to.have.property('question_topic').to.equal(snakeCaseParameters.question_topic);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentQuestionSubmit(snakeCaseParameters, userParameters)).to.equal(true);
-    });
 
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
@@ -12043,60 +11757,6 @@ describe('ConstructorIO - Tracker', () => {
       qnaResultId: '019927c2-f955-4020-8b8d-6b21b93cb5a2',
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
     };
-
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        question: 'Is there a similar product in blue?',
-        seed_item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        seed_item_name: 'Example Product Name',
-        seed_variation_id: 'product-variation',
-        item_id: 'recommended-item-id',
-        item_name: 'Recommended Product Name',
-        variation_id: 'recommended-variation-id',
-        qna_result_id: '019927c2-f955-4020-8b8d-6b21b93cb5a2',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('question').to.equal(snakeCaseParameters.question);
-        expect(requestParams).to.have.property('seed_item_id').to.equal(snakeCaseParameters.seed_item_id);
-        expect(requestParams).to.have.property('seed_item_name').to.equal(snakeCaseParameters.seed_item_name);
-        expect(requestParams).to.have.property('seed_variation_id').to.equal(snakeCaseParameters.seed_variation_id);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('qna_result_id').to.equal(snakeCaseParameters.qna_result_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentResultClick(snakeCaseParameters, userParameters)).to.equal(true);
-    });
 
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
@@ -12683,52 +12343,6 @@ describe('ConstructorIO - Tracker', () => {
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
     };
 
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        questions: [{ question: 'Is this product machine washable?', question_topic: 'care' }],
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('questions').to.deep.equal(snakeCaseParameters.questions);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentView(snakeCaseParameters, userParameters)).to.equal(true);
-    });
-
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({
         apiKey: testApiKey,
@@ -13285,54 +12899,6 @@ describe('ConstructorIO - Tracker', () => {
       variationId: 'product-variation',
       threadId: '0daf0015-fc29-4727-9140-8d5313a1902c',
     };
-
-    it('Backwards Compatibility - Should respond with a valid response when snake cased parameters are provided', (done) => {
-      const snakeCaseParameters = {
-        questions: [{ question: 'Is this product machine washable?', question_topic: 'care' }],
-        view_timespans: [{ start: '2026-10-05T10:00:00.000Z', end: '2026-10-05T10:00:05.000Z' }],
-        item_id: 'product0dbae320-3950-11ea-9251-8dee6d0eb3cd-new',
-        item_name: 'Example Product Name',
-        variation_id: 'product-variation',
-        thread_id: '0daf0015-fc29-4727-9140-8d5313a1902c',
-        feature_variants: { foo: 'bar' },
-        analytics_tags: { foo: 'bar' },
-      };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('key');
-        expect(requestParams).to.have.property('i');
-        expect(requestParams).to.have.property('s');
-        expect(requestParams).to.have.property('c').to.equal(clientVersion);
-        expect(requestParams).to.have.property('_dt');
-        expect(requestParams).to.have.property('beacon').to.equal(true);
-        expect(requestParams).to.have.property('questions').to.deep.equal(snakeCaseParameters.questions);
-        expect(requestParams).to.have.property('view_timespans').to.deep.equal(snakeCaseParameters.view_timespans);
-        expect(requestParams).to.have.property('item_id').to.equal(snakeCaseParameters.item_id);
-        expect(requestParams).to.have.property('item_name').to.equal(snakeCaseParameters.item_name);
-        expect(requestParams).to.have.property('variation_id').to.equal(snakeCaseParameters.variation_id);
-        expect(requestParams).to.have.property('thread_id').to.equal(snakeCaseParameters.thread_id);
-        expect(requestParams)
-          .to.have.property('feature_variants')
-          .to.deep.equal(snakeCaseParameters.feature_variants);
-        expect(requestParams).to.have.property('analytics_tags').to.deep.equal(snakeCaseParameters.analytics_tags);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentViews(snakeCaseParameters, userParameters)).to.equal(true);
-    });
 
     it('Should respond with a valid response when required parameters are provided', (done) => {
       const { tracker } = new ConstructorIO({

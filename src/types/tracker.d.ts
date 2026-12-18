@@ -228,8 +228,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       qnaResultId?: string;
       threadId?: string;
       analyticsTags?: Record<string, string>;
@@ -246,8 +244,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       questionTopic?: string;
       qnaResultId?: string;
       threadId?: string;
@@ -273,8 +269,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       threadId?: string;
       analyticsTags?: Record<string, string>;
       section?: string;
@@ -288,8 +282,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       threadId?: string;
       analyticsTags?: Record<string, string>;
       section?: string;
@@ -304,8 +296,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       questionTopic?: string;
       threadId?: string;
       analyticsTags?: Record<string, string>;
@@ -321,8 +311,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       questionTopic?: string;
       threadId?: string;
       analyticsTags?: Record<string, string>;
@@ -342,8 +330,6 @@ declare class Tracker {
       itemName?: string;
       variationId?: string;
       position?: number;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       qnaResultId?: string;
       threadId?: string;
       analyticsTags?: Record<string, string>;
@@ -362,8 +348,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       threadId?: string;
       analyticsTags?: Record<string, string>;
       section?: string;
@@ -385,8 +369,6 @@ declare class Tracker {
       itemId?: string;
       itemName?: string;
       variationId?: string;
-      features?: Record<string, boolean>;
-      featureVariants?: Record<string, string>;
       threadId?: string;
       analyticsTags?: Record<string, string>;
       section?: string;
