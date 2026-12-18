@@ -71,8 +71,11 @@ function applyParams(parameters, userParameters, options) {
     aggregateParams.origin_referrer = originReferrer;
   }
 
-  if (documentReferrer) {
-    aggregateParams.document_referrer = documentReferrer;
+  // Trim before masking, so the masked value is the one that gets sent after cleanParams trims it
+  const trimmedDocumentReferrer = typeof documentReferrer === 'string' ? documentReferrer.trim() : '';
+
+  if (trimmedDocumentReferrer && helpers.isValidUrl(trimmedDocumentReferrer)) {
+    aggregateParams.document_referrer = helpers.maskPiiInUrl(trimmedDocumentReferrer);
   }
 
   if (canonicalUrl) {
@@ -214,7 +217,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -257,7 +260,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -308,7 +311,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -411,7 +414,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -515,7 +518,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -611,7 +614,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -740,7 +743,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -858,7 +861,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -995,7 +998,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -1101,7 +1104,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -1245,7 +1248,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -1410,7 +1413,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -1565,7 +1568,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
@@ -1715,7 +1718,7 @@ class Tracker {
    * @param {string[]} [userParameters.segments] - User segments
    * @param {object} [userParameters.testCells] - User test cells
    * @param {string} [userParameters.originReferrer] - Client page URL (including path)
-   * @param {string} [userParameters.documentReferrer] - Client page URL the event originated from
+   * @param {string} [userParameters.documentReferrer] - URL of the page that sent the user to the current page (the browser's document.referrer). Send originReferrer with it
    * @param {string} [userParameters.canonicalUrl] - Canonical URL of the client page
    * @param {string} [userParameters.referer] - Client page URL (including path)
    * @param {string} [userParameters.userIp] - Client user IP
