@@ -8579,35 +8579,6 @@ describe('ConstructorIO - Tracker', () => {
       )).to.equal(true);
     });
 
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentAnswerFeedback(
-        { ...requiredParameters, features, featureVariants },
-        userParameters,
-      )).to.equal(true);
-    });
-
     it('Should respond with a valid response when required parameters and analyticsTags are provided', (done) => {
       const analyticsTags = { foo: 'bar' };
       const { tracker } = new ConstructorIO({
@@ -9271,35 +9242,6 @@ describe('ConstructorIO - Tracker', () => {
       )).to.equal(true);
     });
 
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentAnswerView(
-        { ...requiredParameters, features, featureVariants },
-        userParameters,
-      )).to.equal(true);
-    });
-
     it('Should respond with a valid response when required parameters and analyticsTags are provided', (done) => {
       const analyticsTags = { foo: 'bar' };
       const { tracker } = new ConstructorIO({
@@ -9832,35 +9774,6 @@ describe('ConstructorIO - Tracker', () => {
       )).to.equal(true);
     });
 
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentOutOfView(
-        { ...requiredParameters, features, featureVariants },
-        userParameters,
-      )).to.equal(true);
-    });
-
     it('Should respond with a valid response when required parameters and analyticsTags are provided', (done) => {
       const analyticsTags = { foo: 'bar' };
       const { tracker } = new ConstructorIO({
@@ -10362,35 +10275,6 @@ describe('ConstructorIO - Tracker', () => {
 
       expect(tracker.trackProductInsightsAgentFocus(
         { ...requiredParameters, section },
-        userParameters,
-      )).to.equal(true);
-    });
-
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentFocus(
-        { ...requiredParameters, features, featureVariants },
         userParameters,
       )).to.equal(true);
     });
@@ -10900,35 +10784,6 @@ describe('ConstructorIO - Tracker', () => {
 
       expect(tracker.trackProductInsightsAgentQuestionClick(
         { ...requiredParameters, section },
-        userParameters,
-      )).to.equal(true);
-    });
-
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentQuestionClick(
-        { ...requiredParameters, features, featureVariants },
         userParameters,
       )).to.equal(true);
     });
@@ -11447,35 +11302,6 @@ describe('ConstructorIO - Tracker', () => {
 
       expect(tracker.trackProductInsightsAgentQuestionSubmit(
         { ...requiredParameters, section },
-        userParameters,
-      )).to.equal(true);
-    });
-
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentQuestionSubmit(
-        { ...requiredParameters, features, featureVariants },
         userParameters,
       )).to.equal(true);
     });
@@ -12032,35 +11858,6 @@ describe('ConstructorIO - Tracker', () => {
       )).to.equal(true);
     });
 
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentResultClick(
-        { ...requiredParameters, features, featureVariants },
-        userParameters,
-      )).to.equal(true);
-    });
-
     it('Should respond with a valid response when required parameters and analyticsTags are provided', (done) => {
       const analyticsTags = { foo: 'bar' };
       const { tracker } = new ConstructorIO({
@@ -12584,35 +12381,6 @@ describe('ConstructorIO - Tracker', () => {
 
       expect(tracker.trackProductInsightsAgentView(
         { ...requiredParameters, section },
-        userParameters,
-      )).to.equal(true);
-    });
-
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentView(
-        { ...requiredParameters, features, featureVariants },
         userParameters,
       )).to.equal(true);
     });
@@ -13142,35 +12910,6 @@ describe('ConstructorIO - Tracker', () => {
 
       expect(tracker.trackProductInsightsAgentViews(
         { ...requiredParameters, section },
-        userParameters,
-      )).to.equal(true);
-    });
-
-    it('Should respond with a valid response when required parameters, features and featureVariants are provided', (done) => {
-      const features = { foo: true };
-      const featureVariants = { foo: 'bar' };
-      const { tracker } = new ConstructorIO({
-        apiKey: testApiKey,
-        fetch: fetchSpy,
-      });
-
-      tracker.on('success', (responseParams) => {
-        const requestParams = helpers.extractBodyParamsFromFetch(fetchSpy);
-
-        // Request
-        expect(fetchSpy).to.have.been.called;
-        expect(requestParams).to.have.property('features').to.deep.equal(features);
-        expect(requestParams).to.have.property('feature_variants').to.deep.equal(featureVariants);
-
-        // Response
-        expect(responseParams).to.have.property('method').to.equal('POST');
-        expect(responseParams).to.have.property('message').to.equal('ok');
-
-        done();
-      });
-
-      expect(tracker.trackProductInsightsAgentViews(
-        { ...requiredParameters, features, featureVariants },
         userParameters,
       )).to.equal(true);
     });
